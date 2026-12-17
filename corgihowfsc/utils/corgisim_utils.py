@@ -1,12 +1,16 @@
 from functools import lru_cache
 
 import numpy as np
-import cgisim
+
+try:
+    from corgisim import throughput as corgisim_throughput  # newer corgisim, no cgisim dependency
+except ImportError:
+    corgisim_throughput = None
 
 # Mapping configuration:
 # cgisim subband labels (per-coronagraph valid 'bandpass' args for CorgiOptics). The wavelength range for each label is
-# loaded at runtime from cgisim's own bandpass data (see _get_corgisim_subbands) so the ranges can never drift from what
-# cgisim/CorgiOptics actually validates against. Only the label list itself lives here.
+# loaded at runtime from corgisim's (or cgisim's) bandpass data (see _get_corgisim_subbands) so the ranges can never
+# drift from what CorgiOptics actually validates against. Only the label list itself lives here.
 CORGISIM_SUBBAND_LABELS = (
     '1a', '1b', '1c',
     '2a', '2b', '2c',
@@ -20,8 +24,8 @@ def _get_corgisim_subbands():
     """
     Return {label: (minlam_um, maxlam_um)} for each cgisim subband label.
 
-    Ranges are read from cgisim's own bandpass data via ``cgisim.cgisim_read_bandpass`` (the same data CorgiOptics
-    validates against), so they cannot deviate. The result is cached after the first call.
+    Ranges come from corgisim's bandpass data (``corgisim.throughput.read_bandpass``) if available, otherwise from
+    cgisim's (``cgisim.cgisim_read_bandpass``): the same data CorgiOptics validates against. Cached after first call.
 
     Returns
     -------
@@ -29,10 +33,16 @@ def _get_corgisim_subbands():
         Mapping of subband label (e.g. '2a', '3b') to a ``(minlam_um,
         maxlam_um)`` tuple of the band edges in microns.
     """
-    info_dir = cgisim.lib_dir + '/cgisim_info_dir/'
+    if corgisim_throughput is not None:
+        read_bandpass = corgisim_throughput.read_bandpass
+    else:
+        import cgisim
+        info_dir = cgisim.lib_dir + '/cgisim_info_dir/'
+        read_bandpass = lambda label: cgisim.cgisim_read_bandpass(label, info_dir)
+
     subbands = {}
     for label in CORGISIM_SUBBAND_LABELS:
-        bp = cgisim.cgisim_read_bandpass(label, info_dir)
+        bp = read_bandpass(label)
         subbands[label] = (bp['minlam_um'], bp['maxlam_um'])
     return subbands
 
