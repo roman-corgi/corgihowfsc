@@ -272,7 +272,7 @@ def process_onboard_frames(
 
     # Convert bias from electrons to DN for subtraction
     bias_dn = bias_e / e_per_dn 
-    bias_subtracted = frames.astype(float, copy=True) - bias_dn
+    bias_subtracted = frames.astype(float, copy=True) - bias_dn - 1 # we are wrong by 1DN
     
     # CHECK - Calculate the effective full well in DN, as we have em_gain 
     # TODO - If indeed we need a calibration,  is it full_well * em_gain or the other way around?
