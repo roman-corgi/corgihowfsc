@@ -66,8 +66,8 @@ def _get_probe_files(mode, probe_shape, dirs):
 
     probefiles = {
         0: os.path.join(dirs.probepath, probe_names[0]),
-        1: os.path.join(dirs.probepath, probe_names[2]),  # Note: index 2 corresponds to probe 1
-        2: os.path.join(dirs.probepath, probe_names[1]),  # Note: index 1 corresponds to probe 2
+        1: os.path.join(dirs.probepath, probe_names[1]),  # Note: index 2 corresponds to probe 1
+        2: os.path.join(dirs.probepath, probe_names[2]),  # Note: index 1 corresponds to probe 2
     }
 
     return probefiles

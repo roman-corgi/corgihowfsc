@@ -52,7 +52,7 @@ PROBE_FILES = {
     ),
     'wfov_band1': ProbeFiles(
         default=['wfov_band1_dmrel_1.0e-05_cos.fits', 'wfov_band1_dmrel_1.0e-05_sinlr.fits', 'wfov_band1_dmrel_1.0e-05_sinud.fits'],
-        rotated_default=['wfov_band1_dmrel_1.0e-05_cos.fits', 'wfov_band1_dmrel_1.0e-05_sinlr_rot45.fits', 'wfov_band1_dmrel_1.0e-05_sinud_rot45.fits']
+        rotated_default=['wfov_band1_dmrel_1.0e-05_cos_oclock4_rot0.fits', 'wfov_band1_dmrel_1.0e-05_sinlr_oclock4_rot32.fits', 'wfov_band1_dmrel_1.0e-05_sinud_oclock4_rot32.fits']
     ),
     'specrot_band2': ProbeFiles(
         default=['specrot_band2_dmrel_1.0e-05_cos120_p0.fits', 'specrot_band2_dmrel_1.0e-05_cos120_p1.fits', 'specrot_band2_dmrel_1.0e-05_cos120_p2.fits'],
