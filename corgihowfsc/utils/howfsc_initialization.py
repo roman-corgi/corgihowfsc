@@ -14,7 +14,7 @@ from howfsc.util.loadyaml import loadyaml
 import warnings
 from collections import namedtuple
 
-from corgihowfsc.model.model_registry import DEFAULT_FILES, PROBE_FILES, DM_STARTMAP_FILES
+from corgihowfsc.model.model_registry import DEFAULT_FILES, PROBE_FILES, DM_STARTMAP_FILES, ProbeFiles
 
 MODEL_DIRS = namedtuple('ModelDirs', ['modelpath_band', 'modelpath', 'probepath', 'model_path_all', 'model_any_dir'])
 
@@ -386,13 +386,15 @@ def load_files(args, howfscpath):
     if nbadframe < 0:
         raise ValueError('Number of bad frames cannot be less than 0.')
 
-    # Check probes shapes : Default = sinc-sin-sin, others are alternates probes
-    supported_shapes = {'default', 'single', 'gaussian', 'unmodulated_sinc'}
+    # Check probes shapes : Default = sinc-sin-sin, others are alternates probes.
+    # Taken from the ProbeFiles fields so adding a probe shape to the registry
+    # is enough; this check does not need its own copy of the list.
+    supported_shapes = set(ProbeFiles._fields)
 
     if args.probe_shape not in supported_shapes:
         raise ValueError(
-            f"Probe shape '{args.probe_shape}' not recognized."
-            f"Supported: {', '.join(supported_shapes)}"
+            f"Probe shape '{args.probe_shape}' not recognized. "
+            f"Supported: {', '.join(sorted(supported_shapes))}"
         )
 
     # Get the model directories based on the mode and dark hole
