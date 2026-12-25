@@ -53,8 +53,8 @@ def _get_probe_files(mode, probe_shape, dirs):
     # probe2file = os.path.join(dirs.probepath, probe_names[2])
     # probefiles = {}
     # probefiles[0] = probe0file
-    # probefiles[2] = probe1file
-    # probefiles[1] = probe2file
+    # probefiles[1] = probe1file
+    # probefiles[2] = probe2file
 
     """
     if mode not in PROBE_FILES:

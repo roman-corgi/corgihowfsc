@@ -30,7 +30,7 @@ DEFAULT_FILES = {
 # field (with a None default) to ProbeFiles below; every existing mode's
 # entry keeps working unchanged since unset fields default to None.
 ProbeFiles = namedtuple(
-    'ProbeFiles', ['default', 'single', 'gaussian', 'unmodulated_sinc', 'rotated_default'],
+    'ProbeFiles', ['default', 'single', 'gaussian', 'unmodulated_sinc', 'rotated_default', 'shifted_default'],
     defaults=[None, None, None, None, None],  # default value for each probe shape
 )
 
@@ -52,8 +52,9 @@ PROBE_FILES = {
     ),
     'wfov_band1': ProbeFiles(
         default=['wfov_band1_dmrel_1.0e-05_cos.fits', 'wfov_band1_dmrel_1.0e-05_sinlr.fits', 'wfov_band1_dmrel_1.0e-05_sinud.fits'],
-        rotated_default=['wfov_band1_dmrel_1.0e-05_cos_oclock4_rot0_constrained.fits', 'wfov_band1_dmrel_1.0e-05_sinlr_oclock4_rot32_constrained.fits', 'wfov_band1_dmrel_1.0e-05_sinud_oclock4_rot32_constrained.fits']
-    ),
+        rotated_default=['wfov_band1_dmrel_1.0e-05_cos_oclock4_rot0_constrained.fits', 'wfov_band1_dmrel_1.0e-05_sinlr_oclock4_rot32_constrained.fits', 'wfov_band1_dmrel_1.0e-05_sinud_oclock4_rot32_constrained.fits'],
+        shifted_default = ['wfov_band1_dmrel_1.0e-05_cos_oclock4_rot0_constrained.fits', 'wfov_band1_dmrel_1.0e-05_sinlr_oclock4_rot0_constrained.fits', 'wfov_band1_dmrel_1.0e-05_sinud_oclock4_rot0_constrained.fits']
+),
     'specrot_band2': ProbeFiles(
         default=['specrot_band2_dmrel_1.0e-05_cos120_p0.fits', 'specrot_band2_dmrel_1.0e-05_cos120_p1.fits', 'specrot_band2_dmrel_1.0e-05_cos120_p2.fits'],
     ),
