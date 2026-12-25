@@ -29,9 +29,18 @@ DEFAULT_FILES = {
 # probe file list. To support a probe shape beyond these four, add a new
 # field (with a None default) to ProbeFiles below; every existing mode's
 # entry keeps working unchanged since unset fields default to None.
+_PROBE_SHAPES = [
+    'default', 'single', 'gaussian', 'unmodulated_sinc',
+    'rotated_default', 'all_rotated_default', 'shifted_default',
+]
+
 ProbeFiles = namedtuple(
-    'ProbeFiles', ['default', 'single', 'gaussian', 'unmodulated_sinc', 'rotated_default', 'all_rotated_default', 'shifted_default'],
-    defaults=[None, None, None, None, None],  # default value for each probe shape
+    'ProbeFiles', _PROBE_SHAPES,
+    # One None per field. namedtuple applies defaults right-to-left, so a short
+    # list silently leaves the LEADING fields required -- which breaks every
+    # mode that does not pass them. Derive the length so adding a shape above
+    # cannot desync it.
+    defaults=[None] * len(_PROBE_SHAPES),
 )
 
 PROBE_FILES = {
